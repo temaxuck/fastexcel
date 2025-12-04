@@ -78,6 +78,16 @@ class ExcelSheet:
         return self._sheet.total_height
 
     @property
+    def start(self) -> tuple[int, int]:
+        """The start of the data in the excel sheet"""
+        return self._sheet.start
+
+    @property
+    def end(self) -> tuple[int, int]:
+        """The end of the data in the excel sheet"""
+        return self._sheet.end
+
+    @property
     def selected_columns(self) -> list[ColumnInfo]:
         """The sheet's selected columns"""
         return self._sheet.selected_columns

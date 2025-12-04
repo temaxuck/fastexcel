@@ -643,6 +643,14 @@ impl ExcelSheet {
         self.header.offset() + self.pagination.offset()
     }
 
+    pub fn start(&self) -> (usize, usize) {
+        self.data.start().unwrap_or((0, 0))
+    }
+
+    pub fn end(&self) -> (usize, usize) {
+        self.data.end().unwrap_or((0, 0))
+    }
+
     pub fn selected_columns(&self) -> &Vec<ColumnInfo> {
         &self.selected_columns
     }

@@ -94,6 +94,14 @@ impl ExcelSheetData<'_> {
         };
         start.map(|(r, c)| (r as usize, c as usize))
     }
+
+    pub(crate) fn end(&self) -> Option<(usize, usize)> {
+        let end = match self {
+            ExcelSheetData::Owned(range) => range.end(),
+            ExcelSheetData::Ref(range) => range.end(),
+        };
+        end.map(|(r, c)| (r as usize, c as usize))
+    }
 }
 
 impl From<Range<CalData>> for ExcelSheetData<'_> {

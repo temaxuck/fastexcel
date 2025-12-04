@@ -98,6 +98,12 @@ class _ExcelSheet:
     def offset(self) -> int:
         """The sheet's offset before data starts"""
     @property
+    def start(self) -> tuple[int, int]:
+        """The start of the data in the excel sheet"""
+    @property
+    def end(self) -> tuple[int, int]:
+        """The end of the data in the excel sheet"""
+    @property
     def selected_columns(self) -> list[ColumnInfo]:
         """The sheet's selected columns"""
     def available_columns(self) -> list[ColumnInfo]:

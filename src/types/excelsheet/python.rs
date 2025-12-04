@@ -242,6 +242,16 @@ impl ExcelSheet {
         self.offset()
     }
 
+    #[getter("start")]
+    pub fn py_start(&self) -> (usize, usize) {
+        self.start()
+    }
+
+    #[getter("end")]
+    pub fn py_end(&self) -> (usize, usize) {
+        self.end()
+    }
+
     #[getter("selected_columns")]
     pub fn py_selected_columns(&self) -> Vec<ColumnInfo> {
         self.selected_columns().to_owned()
